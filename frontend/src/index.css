@@ -5,6 +5,17 @@
     opacity: 0;
     animation: fadeInLetter 0.5s ease-out forwards;
   }
+  .animate-draw {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: drawPath 1.5s ease-in-out forwards;
+  }
+  .animate-zoom-flash {
+    animation: zoomFlash 1s ease-in forwards;
+  }
+  .animate-page-reveal {
+    animation: pageReveal 1s ease-out forwards;
+  }
 }
 
 @keyframes fadeInLetter {
@@ -15,5 +26,40 @@
   100% {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes zoomFlash {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5));
+  }
+  50% {
+    transform: scale(3);
+    opacity: 1;
+    filter: drop-shadow(0 0 50px rgba(59, 130, 246, 1));
+  }
+  100% {
+    transform: scale(20);
+    opacity: 0;
+    filter: drop-shadow(0 0 100px rgba(59, 130, 246, 1));
+  }
+}
+
+@keyframes pageReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
