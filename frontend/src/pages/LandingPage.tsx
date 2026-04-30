@@ -2,6 +2,26 @@ import LiveScoreTicker from "../components/LiveScoreTicker";
 import Navbar from "../components/Navbar";
 import NextMatchCard from "../components/NextMatchCard";
 import HighlightCard from "../components/HighlightCard";
+const AnimatedText = ({ text, delayOffset = 0 }: { text: string; delayOffset?: number }) => {
+  return (
+    <>
+      {text.split("").map((char, index) => {
+        if (char === " ") {
+          return <span key={index}> </span>;
+        }
+        return (
+          <span
+            key={index}
+            className="inline-block animate-letter"
+            style={{ animationDelay: `${delayOffset + index * 0.05}s` }}
+          >
+            {char}
+          </span>
+        );
+      })}
+    </>
+  );
+};
 
 const highlights = [
   {
@@ -60,10 +80,10 @@ export default function LandingPage() {
             {/* Big headline */}
             <div className="text-center mt-4 select-none relative z-10">
               <h1 className="font-black text-white leading-none tracking-tight whitespace-nowrap" style={{ fontSize: "clamp(2.5rem, 5vw, 5rem)" }}>
-                ALL SPORTS. ALL DAY.
+                <AnimatedText text="ALL SPORTS. ALL DAY." />
               </h1>
               <h1 className="font-black text-yellow-400 leading-none tracking-tight whitespace-nowrap" style={{ fontSize: "clamp(2.5rem, 5vw, 5rem)" }}>
-                ALL IN ONE PLACE
+                <AnimatedText text="ALL IN ONE PLACE" delayOffset={1} />
               </h1>
             </div>
 
